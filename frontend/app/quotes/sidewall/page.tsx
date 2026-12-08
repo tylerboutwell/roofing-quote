@@ -111,8 +111,6 @@ export default function SidewallQuote() {
                                     className={inputClass}
                                     name="developedWidth"
                                     type="number"
-                                    min="0.01"
-                                    step="0.25"
                                     required
                                     value={form.developedWidth}
                                     onChange={handleChange}
@@ -125,8 +123,6 @@ export default function SidewallQuote() {
                                     className={inputClass}
                                     name="pieceLength"
                                     type="number"
-                                    min="0.01"
-                                    step="0.25"
                                     required
                                     value={form.pieceLength}
                                     onChange={handleChange}
