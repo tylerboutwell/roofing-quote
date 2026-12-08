@@ -1,11 +1,12 @@
 using backend.Models;
 using backend.Services;
+using Microsoft.AspNetCore.Http.HttpResults;
 
 namespace backend.Endpoints;
 
 public static class QuoteEndpoints
 {
-    public static void MapQuoteEndpoints(this WebApplication app)
+    public static void Map(this WebApplication app)
     {
         var quotes = app.MapGroup("/quotes");
 
