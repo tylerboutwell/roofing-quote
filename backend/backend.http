@@ -1,6 +1,16 @@
 @backend_HostAddress = http://localhost:5077
 
-GET {{backend_HostAddress}}/weatherforecast/
-Accept: application/json
+POST {{backend_HostAddress}}/quotes/preview
+Content-Type: application/json
 
-###
+{
+  "productName": "Sidewall Flashing",
+  "developedWidth": 6,
+  "pieceLength": 10,
+  "quantity": 20,
+  "material": "Galvanized",
+  "gauge": 26,
+  "color": "Unpainted",
+  "pricePerFoot": 3.50,
+  "totalPrice": 0
+}
