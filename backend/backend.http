@@ -14,3 +14,17 @@ Content-Type: application/json
   "pricePerFoot": 3.50,
   "totalPrice": 0
 }
+
+###
+
+POST {{backend_HostAddress}}/materials
+Content-Type: application/json
+
+{
+  "name": "Steel",
+  "gauge": "24",
+  "color": "Black",
+  "sheetCost": 113.00,
+  "sheetWidthInches": 48,
+  "sheetLengthInches": 120
+}
