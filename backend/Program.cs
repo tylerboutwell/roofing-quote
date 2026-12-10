@@ -1,10 +1,15 @@
+using backend.Data;
 using backend.Endpoints;
 using backend.Services;
+using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddOpenApi();
 builder.Services.AddScoped<PricingService>();
+builder.Services.AddDbContext<AppDbContext>(options =>
+    options.UseSqlServer(
+        builder.Configuration.GetConnectionString("DefaultConnection")));
 
 var FrontendUrl = builder.Configuration["FrontendUrl"] ?? throw new InvalidOperationException("FrontendUrl is not configured.");
 
@@ -32,6 +37,7 @@ if (app.Environment.IsDevelopment())
 app.UseCors();
 
 QuoteEndpoints.Map(app);
+MaterialEndpoints.Map(app);
 
 app.UseHttpsRedirection();
 
