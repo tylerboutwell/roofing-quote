@@ -4,15 +4,13 @@ public class QuoteItem
 {
 	public string ProductName { get; set; } = "";
 
-	// Dimensions
+	// Dimensions (inches) 
 	public decimal DevelopedWidth { get; set; }
 	public decimal PieceLength { get; set; }
 	public int Quantity { get; set; }
 
 	// Material specifications
-	public string Material { get; set; } = "";
-	public int Gauge { get; set; }
-	public string Color { get; set; } = "";
+	public string MaterialId { get; set; } = "";
 
 	// Pricing
 	public decimal PricePerFoot { get; set; }
