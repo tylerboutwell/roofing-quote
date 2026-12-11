@@ -1,12 +1,21 @@
+using backend.Data;
 using backend.Models;
 
 namespace backend.Services;
 
-public class PricingService
+public class PricingService(AppDbContext db)
 {
-    public decimal CalculateTotalPrice(QuoteItem item)
+    public async Task<decimal> CalculateTotalPrice(QuoteItem item)
     {
-        decimal totalFeet = item.PieceLength * item.Quantity;
+        var material = await db.Materials.FindAsync(item.MaterialId);
+
+        decimal materialCostPerFoot =
+            material!.SheetCost * (item.DevelopedWidth / material.SheetWidthInches)
+            / (material.SheetLengthInches / 12);
+
+        item.PricePerFoot = materialCostPerFoot * 2;
+
+        decimal totalFeet = (item.PieceLength / 12) * item.Quantity;
 
         return totalFeet * item.PricePerFoot;
     }
