@@ -12,9 +12,9 @@ public static class QuoteEndpoints
 
         quotes.MapPost("/preview", PreviewQuote);
 
-        static Ok<QuoteItem> PreviewQuote(QuoteItem item, PricingService pricingService)
+        static async Task<Ok<QuoteItem>> PreviewQuote(QuoteItem item, PricingService pricingService)
         {
-            item.TotalPrice = pricingService.CalculateTotalPrice(item);
+            item.TotalPrice = await pricingService.CalculateTotalPrice(item);
 
             return TypedResults.Ok(item);
         }

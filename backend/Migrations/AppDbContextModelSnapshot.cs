@@ -44,10 +44,10 @@ namespace backend.Migrations
                     b.Property<decimal>("SheetCost")
                         .HasColumnType("decimal(18,2)");
 
-                    b.Property<decimal>("SheetLength")
+                    b.Property<decimal>("SheetLengthInches")
                         .HasColumnType("decimal(18,2)");
 
-                    b.Property<decimal>("SheetWidth")
+                    b.Property<decimal>("SheetWidthInches")
                         .HasColumnType("decimal(18,2)");
 
                     b.HasKey("Id");

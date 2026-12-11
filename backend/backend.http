@@ -8,10 +8,10 @@ Content-Type: application/json
   "developedWidth": 6,
   "pieceLength": 10,
   "quantity": 20,
-  "material": "Galvanized",
-  "gauge": 26,
-  "color": "Unpainted",
-  "pricePerFoot": 3.50,
+  "material": "Aluminum",
+  "gauge": ".032",
+  "color": "Black",
+  "pricePerFoot": 0,
   "totalPrice": 0
 }
 
@@ -21,10 +21,24 @@ POST {{backend_HostAddress}}/materials
 Content-Type: application/json
 
 {
-  "name": "Steel",
-  "gauge": "24",
+  "name": "Aluminum",
+  "gauge": "0.032",
   "color": "Black",
   "sheetCost": 113.00,
+  "sheetWidthInches": 48,
+  "sheetLengthInches": 120
+}
+
+###
+
+POST {{backend_HostAddress}}/materials
+Content-Type: application/json
+
+{
+  "name": "Aluminum",
+  "gauge": "0.032",
+  "color": "Bronze",
+  "sheetCost": 100.90,
   "sheetWidthInches": 48,
   "sheetLengthInches": 120
 }
