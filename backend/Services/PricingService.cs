@@ -15,8 +15,9 @@ public class PricingService(AppDbContext db)
 
         item.PricePerFoot = materialCostPerFoot * 2;
 
-        decimal totalFeet = (item.PieceLength / 12) * item.Quantity;
+        decimal totalFeet = item.PieceLength * item.Quantity;
 
-        return totalFeet * item.PricePerFoot;
+        return Math.Round(totalFeet * item.PricePerFoot, 2,
+        MidpointRounding.AwayFromZero);
     }
 }

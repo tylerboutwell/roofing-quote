@@ -112,7 +112,7 @@ export default function ManageMaterials() {
 
         const payload = {
             name: form.name.trim(),
-            gauge: Number(form.gauge),
+            gauge: form.gauge,
             color: form.color.trim(),
             sheetCost: Number(form.sheetCost),
         };
@@ -251,6 +251,7 @@ export default function ManageMaterials() {
                                     <option value="24">24 Gauge</option>
                                     <option value="26">26 Gauge</option>
                                     <option value="28">28 Gauge</option>
+                                    <option value=".032">0.032</option>
                                 </select>
                             </div>
 
