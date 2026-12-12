@@ -8,11 +8,7 @@ Content-Type: application/json
   "developedWidth": 6,
   "pieceLength": 10,
   "quantity": 20,
-  "material": "Aluminum",
-  "gauge": ".032",
-  "color": "Black",
-  "pricePerFoot": 0,
-  "totalPrice": 0
+  "materialId": "3"
 }
 
 ###

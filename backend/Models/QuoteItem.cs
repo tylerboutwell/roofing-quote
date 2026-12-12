@@ -10,7 +10,7 @@ public class QuoteItem
 	public int Quantity { get; set; }
 
 	// Material specifications
-	public string MaterialId { get; set; } = "";
+	public int MaterialId { get; set; }
 
 	// Pricing
 	public decimal PricePerFoot { get; set; }
