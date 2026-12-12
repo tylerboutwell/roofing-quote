@@ -3,6 +3,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { API_URL } from "@/lib/api";
+import Link from "next/link";
 
 type Material = {
     id: number;
@@ -208,7 +209,13 @@ export default function ManageMaterials() {
                 </div>
             </header>
 
-            <div className="mx-auto max-w-6xl px-6 py-10">
+            <div className="mx-auto max-w-6xl px-6 py-4">
+                <Link
+                    href="/"
+                    className="mb-6 inline-block text-sm text-zinc-500 hover:text-zinc-900"
+                >
+                    ← Back to Home
+                </Link>
                 <div>
                     <h2 className="text-2xl font-semibold">Manage Materials</h2>
                     <p className="mt-1 text-sm text-zinc-500">

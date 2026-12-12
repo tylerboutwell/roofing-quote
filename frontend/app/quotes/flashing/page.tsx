@@ -1,6 +1,7 @@
 'use client';
 import { useState, useEffect } from "react";
 import { API_URL } from "@/lib/api";
+import Link from "next/link";
 
 type QuoteResult = {
     pricePerFoot: number;
@@ -11,9 +12,10 @@ type Material = {
     id: number;
     name: string;
     color: string;
+    gauge: string;
 };
 
-export default function SidewallQuote() {
+export default function FlashingQuote() {
     const [form, setForm] = useState({
         developedWidth: "",
         pieceLength: "",
@@ -71,7 +73,7 @@ export default function SidewallQuote() {
         }
 
         const payload = {
-            productName: "Sidewall Flashing",
+            productName: "Flashing",
             developedWidth: Number(form.developedWidth),
             pieceLength: Number(form.pieceLength),
             quantity: Number(form.quantity),
@@ -112,9 +114,14 @@ export default function SidewallQuote() {
                     <p className="text-xs text-zinc-500">Shop Quoting</p>
                 </div>
             </header>
-
-            <div className="mx-auto max-w-6xl px-6 py-10">
-                <h2 className="text-2xl font-semibold">Flashing Quote</h2>
+            <div className="mx-auto max-w-6xl px-6 py-4">
+                <Link
+                    href="/"
+                    className="mb-6 inline-block text-sm text-zinc-500 hover:text-zinc-900"
+                >
+                    ← Back to Home
+                </Link>
+                <h2 className="text-2xl font-semibold">Flashing Calculator</h2>
                 <p className="mt-1 text-sm text-zinc-500">
                     Enter the product dimensions and material.
                 </p>
@@ -177,7 +184,7 @@ export default function SidewallQuote() {
                                     <option value="">Select Material</option>
                                     {materials.map((material) => (
                                         <option key={material.id} value={material.id}>
-                                            {material.name} - {material.color}
+                                            {material.name} - {material.color} ({material.gauge} ga)
                                         </option>
                                     ))}
                                 </select>

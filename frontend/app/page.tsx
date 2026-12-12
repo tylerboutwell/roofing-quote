@@ -1,4 +1,3 @@
-
 import Link from "next/link";
 
 export default function Home() {
@@ -18,28 +17,112 @@ export default function Home() {
                     Welcome
                 </h2>
                 <p className="mt-2 text-zinc-500">
-                    Select a product to get started with a new quote.
+                    What would you like to do today?
                 </p>
 
-                <div className="mt-10 grid gap-5 sm:grid-cols-2">
+                <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+
+                    {/* Create Quote */}
                     <div className="rounded-lg border border-zinc-200 bg-white p-6">
-                        <h3 className="text-lg font-semibold">Create a Quote</h3>
+                        <div className="mb-4 text-cyan-700">
+                            <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="32"
+                                height="32"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth="1.8"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                            >
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                                <path d="M14 2v6h6" />
+                                <path d="M12 18v-6" />
+                                <path d="M9 15h6" />
+                            </svg>
+                        </div>
+
+                        <h3 className="text-lg font-semibold">
+                            Create a Quote
+                        </h3>
                         <p className="mt-2 text-sm text-zinc-500">
-                            Create a new quote for sheet metal products.
+                            Build a quote with multiple products and calculate
+                            the total price for a customer.
                         </p>
 
                         <Link
-                            href="/quotes/flashing"
+                            href="/quotes/new"
                             className="mt-6 inline-flex w-full items-center justify-center rounded-md bg-cyan-700 px-4 py-3 text-sm font-medium text-white transition hover:bg-cyan-800"
                         >
                             Create Quote
                         </Link>
                     </div>
 
+                    {/* Quick Calculator */}
                     <div className="rounded-lg border border-zinc-200 bg-white p-6">
-                        <h3 className="text-lg font-semibold">Manage Materials</h3>
+                        <div className="mb-4 text-cyan-700">
+                            <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="32"
+                                height="32"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth="1.8"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                            >
+                                <rect x="4" y="2" width="16" height="20" rx="2" />
+                                <path d="M8 6h8" />
+                                <path d="M8 10h.01M12 10h.01M16 10h.01" />
+                                <path d="M8 14h.01M12 14h.01M16 14h.01" />
+                                <path d="M8 18h.01M12 18h.01M16 18h.01" />
+                            </svg>
+                        </div>
+
+                        <h3 className="text-lg font-semibold">
+                            Quick Flashing Calculator
+                        </h3>
                         <p className="mt-2 text-sm text-zinc-500">
-                            Add materials and update sheet prices, gauges, and colors.
+                            Quickly calculate the price of flashing without
+                            creating a full customer quote.
+                        </p>
+
+                        <Link
+                            href="/quotes/flashing"
+                            className="mt-6 inline-flex w-full items-center justify-center rounded-md border border-zinc-300 bg-white px-4 py-3 text-sm font-medium text-zinc-700 transition hover:bg-zinc-50"
+                        >
+                            Open Calculator
+                        </Link>
+                    </div>
+
+                    {/* Manage Materials */}
+                    <div className="rounded-lg border border-zinc-200 bg-white p-6">
+                        <div className="mb-4 text-cyan-700">
+                            <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="32"
+                                height="32"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth="1.8"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                            >
+                                <path d="m12 3 9 5-9 5-9-5 9-5Z" />
+                                <path d="m3 12 9 5 9-5" />
+                                <path d="m3 16 9 5 9-5" />
+                            </svg>
+                        </div>
+
+                        <h3 className="text-lg font-semibold">
+                            Manage Materials
+                        </h3>
+                        <p className="mt-2 text-sm text-zinc-500">
+                            Add materials and update sheet prices, gauges,
+                            and colors.
                         </p>
 
                         <Link
@@ -49,6 +132,7 @@ export default function Home() {
                             Manage Materials
                         </Link>
                     </div>
+
                 </div>
             </div>
         </main>
