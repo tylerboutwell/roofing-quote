@@ -114,7 +114,7 @@ export default function SidewallQuote() {
             </header>
 
             <div className="mx-auto max-w-6xl px-6 py-10">
-                <h2 className="text-2xl font-semibold">Sidewall Flashing Quote</h2>
+                <h2 className="text-2xl font-semibold">Flashing Quote</h2>
                 <p className="mt-1 text-sm text-zinc-500">
                     Enter the product dimensions and material.
                 </p>
@@ -210,7 +210,7 @@ export default function SidewallQuote() {
 
                         <div className="mt-6 border-t border-zinc-200 pt-5">
                             <p className="text-sm text-zinc-500">Product</p>
-                            <p className="font-medium">Sidewall Flashing</p>
+                            <p className="font-medium">Flashing</p>
 
                             <div className="mt-6">
                                 <p className="text-sm text-zinc-500">Total Length</p>

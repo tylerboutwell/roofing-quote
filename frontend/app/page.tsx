@@ -29,7 +29,7 @@ export default function Home() {
                         </p>
 
                         <Link
-                            href="/quotes/sidewall"
+                            href="/quotes/flashing"
                             className="mt-6 inline-flex w-full items-center justify-center rounded-md bg-cyan-700 px-4 py-3 text-sm font-medium text-white transition hover:bg-cyan-800"
                         >
                             Create Quote
