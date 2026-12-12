@@ -8,7 +8,7 @@ Content-Type: application/json
   "developedWidth": 6,
   "pieceLength": 10,
   "quantity": 20,
-  "materialId": "3"
+  "materialId": 3
 }
 
 ###

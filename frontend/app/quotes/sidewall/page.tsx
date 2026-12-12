@@ -1,9 +1,16 @@
 'use client';
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { API_URL } from "@/lib/api";
 
 type QuoteResult = {
+    pricePerFoot: number;
     totalPrice: number;
+};
+
+type Material = {
+    id: number;
+    name: string;
+    color: string;
 };
 
 export default function SidewallQuote() {
@@ -11,22 +18,41 @@ export default function SidewallQuote() {
         developedWidth: "",
         pieceLength: "",
         quantity: "1",
-        material: "Galvanized",
-        gauge: "26",
-        color: "Unpainted",
-        pricePerFoot: "",
+        materialId: "",
     });
 
     const [result, setResult] = useState<QuoteResult | null>(null);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState("");
+    const [materials, setMaterials] = useState<Material[]>([]);
 
     const inputClass =
         "mt-1.5 w-full rounded-md border border-zinc-300 bg-white px-3 py-2.5 text-sm text-zinc-900 outline-none focus:border-cyan-600 focus:ring-2 focus:ring-cyan-100";
 
     const labelClass = "text-sm font-medium text-zinc-700";
 
-    function handleChange(e: React.ChangeEvent<HTMLInputElement>) {
+    useEffect(() => {
+        async function fetchMaterials() {
+            try {
+                const response = await fetch(`${API_URL}/materials`);
+
+                if (!response.ok) {
+                    throw new Error("Failed to fetch materials");
+                }
+
+                const data: Material[] = await response.json();
+                setMaterials(data);
+            } catch (err) {
+                setError(
+                    err instanceof Error ? err.message : "Failed to load materials"
+                );
+            }
+        }
+
+        fetchMaterials();
+    }, []);
+
+    function handleChange(e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) {
         setForm({ ...form, [e.target.name]: e.target.value });
         setResult(null);
     }
@@ -49,11 +75,7 @@ export default function SidewallQuote() {
             developedWidth: Number(form.developedWidth),
             pieceLength: Number(form.pieceLength),
             quantity: Number(form.quantity),
-            material: form.material,
-            gauge: Number(form.gauge),
-            color: form.color,
-            pricePerFoot: Number(form.pricePerFoot),
-            totalPrice: 0,
+            materialId: Number(form.materialId),
         };
 
         try {
@@ -94,7 +116,7 @@ export default function SidewallQuote() {
             <div className="mx-auto max-w-6xl px-6 py-10">
                 <h2 className="text-2xl font-semibold">Sidewall Flashing Quote</h2>
                 <p className="mt-1 text-sm text-zinc-500">
-                    Enter the product details and pricing information.
+                    Enter the product dimensions and material.
                 </p>
 
                 <div className="mt-8 grid gap-6 lg:grid-cols-[1.6fr_1fr]">
@@ -145,57 +167,30 @@ export default function SidewallQuote() {
 
                             <div>
                                 <label className={labelClass}>Material</label>
-                                <input
+                                <select
                                     className={inputClass}
-                                    name="material"
-                                    value={form.material}
-                                    required
+                                    name="materialId"
+                                    value={form.materialId}
                                     onChange={handleChange}
-                                />
-                            </div>
-
-                            <div>
-                                <label className={labelClass}>Gauge</label>
-                                <input
-                                    className={inputClass}
-                                    name="gauge"
-                                    type="number"
-                                    min="1"
                                     required
-                                    value={form.gauge}
-                                    onChange={handleChange}
-                                />
-                            </div>
-
-                            <div>
-                                <label className={labelClass}>Color</label>
-                                <input
-                                    className={inputClass}
-                                    name="color"
-                                    value={form.color}
-                                    required
-                                    onChange={handleChange}
-                                />
+                                >
+                                    <option value="">Select Material</option>
+                                    {materials.map((material) => (
+                                        <option key={material.id} value={material.id}>
+                                            {material.name} - {material.color}
+                                        </option>
+                                    ))}
+                                </select>
                             </div>
                         </div>
 
                         <div className="my-7 border-t border-zinc-200" />
 
-                        <h3 className="font-semibold">Pricing</h3>
+                        <h3 className="font-semibold">Quote Preview</h3>
 
-                        <div className="mt-5 max-w-sm">
-                            <label className={labelClass}>Price per Foot ($)</label>
-                            <input
-                                className={inputClass}
-                                name="pricePerFoot"
-                                type="number"
-                                min="0"
-                                step="0.01"
-                                required
-                                value={form.pricePerFoot}
-                                onChange={handleChange}
-                            />
-                        </div>
+                        <p className="mt-1 text-sm text-zinc-500">
+                            Calculate the price based on your selected material and dimensions.
+                        </p>
 
                         {error && (
                             <p className="mt-4 text-sm text-red-600">{error}</p>
@@ -203,10 +198,10 @@ export default function SidewallQuote() {
 
                         <button
                             type="submit"
-                            disabled={loading}
-                            className="mt-8 w-full rounded-md bg-cyan-700 px-4 py-3 text-sm font-medium text-white transition hover:bg-cyan-800 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+                            disabled={loading || !materials.length}
+                            className="mt-6 w-full rounded-md bg-cyan-700 px-4 py-3 text-sm font-medium text-white transition hover:bg-cyan-800 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
                         >
-                            {loading ? "Calculating..." : "Calculate Quote"}
+                            {loading ? "Calculating..." : "Preview Quote"}
                         </button>
                     </form>
 
@@ -226,6 +221,15 @@ export default function SidewallQuote() {
                                 </p>
                             </div>
 
+                            <div className="mt-6">
+                                <p className="text-sm text-zinc-500">Price per Foot</p>
+                                <p className="font-medium">
+                                    {result
+                                        ? `$${result.pricePerFoot.toFixed(4)}`
+                                        : "—"}
+                                </p>
+                            </div>
+
                             <div className="mt-6 border-t border-zinc-200 pt-5">
                                 <p className="text-sm text-zinc-500">Estimated Total</p>
                                 <p className="mt-1 text-3xl font-semibold">
@@ -237,7 +241,7 @@ export default function SidewallQuote() {
 
                             {!result && (
                                 <p className="mt-3 text-xs text-zinc-400">
-                                    Calculate your quote to see the total.
+                                    Preview your quote to see the calculated price.
                                 </p>
                             )}
                         </div>
