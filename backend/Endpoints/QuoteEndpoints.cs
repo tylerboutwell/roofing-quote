@@ -2,6 +2,7 @@ using backend.Models;
 using backend.DTOs;
 using backend.Services;
 using Microsoft.AspNetCore.Http.HttpResults;
+using backend.Data;
 
 namespace backend.Endpoints;
 
@@ -12,6 +13,7 @@ public static class QuoteEndpoints
         var quotes = app.MapGroup("/quotes");
 
         quotes.MapPost("/preview", PreviewQuote);
+        quotes.MapPost("/", SaveQuote);
 
         static async Task<Ok<QuoteItem>> PreviewQuote(QuotePreviewDto quoteDto, PricingService pricingService)
         {
@@ -26,9 +28,35 @@ public static class QuoteEndpoints
                 TotalPrice = 0
             };
 
-            item.TotalPrice = await pricingService.CalculateTotalPrice(item);
+            item.TotalPrice = await pricingService.CalculateTotalFlashingPrice(item);
 
             return TypedResults.Ok(item);
+        }
+
+        static async Task<Created<Quote>> SaveQuote(CreateQuoteDto quoteDto, AppDbContext dbContext, PricingService pricingService)
+        {
+            var quote = new Quote
+            {
+                CustomerName = quoteDto.CustomerName,
+                CustomerContact = quoteDto.CustomerContact
+            };
+            foreach (var itemDto in quoteDto.Items)
+            {
+                var item = new QuoteItem
+                {
+                    ProductName = itemDto.ProductName,
+                    DevelopedWidth = itemDto.DevelopedWidth,
+                    PieceLength = itemDto.PieceLength,
+                    Quantity = itemDto.Quantity,
+                    MaterialId = itemDto.MaterialId
+                };
+                item.TotalPrice = await pricingService.CalculateTotalFlashingPrice(item);
+                quote.Items.Add(item);
+            }
+            quote.TotalPrice = quote.Items.Sum(i => i.TotalPrice);
+            dbContext.Quotes.Add(quote);
+            await dbContext.SaveChangesAsync();
+            return TypedResults.Created($"/quotes/{quote.Id}", quote);
         }
     }
 }

@@ -9,4 +9,6 @@ public class AppDbContext : DbContext
         : base(options) {}
 
     public DbSet<Material> Materials => Set<Material>();
+    public DbSet<Quote> Quotes { get; set; }
+    public DbSet<QuoteItem> QuoteItems { get; set; }
 }

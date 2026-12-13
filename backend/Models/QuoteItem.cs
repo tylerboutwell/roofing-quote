@@ -1,8 +1,11 @@
+using System.Text.Json.Serialization;
+
 namespace backend.Models;
 
 public class QuoteItem
 {
-	public string ProductName { get; set; } = "";
+	public int Id { get; set; }
+    public string ProductName { get; set; } = "";
 
 	// Dimensions (inches) 
 	public decimal DevelopedWidth { get; set; }
@@ -15,4 +18,9 @@ public class QuoteItem
 	// Pricing
 	public decimal PricePerFoot { get; set; }
 	public decimal TotalPrice { get; set; }
+
+    // Quote relationship
+    public int? QuoteId { get; set; }
+	[JsonIgnore]
+    public Quote? Quote { get; set; }
 }

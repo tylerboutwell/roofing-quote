@@ -38,3 +38,29 @@ Content-Type: application/json
   "sheetWidthInches": 48,
   "sheetLengthInches": 120
 }
+
+###
+
+POST {{backend_HostAddress}}/quotes
+Content-Type: application/json
+
+{
+  "customerName": "ABC Roofing",
+  "customerContact": "251-555-1234",
+  "items": [
+    {
+      "productName": "Sidewall Flashing",
+      "developedWidth": 6,
+      "pieceLength": 10,
+      "quantity": 20,
+      "materialId": 3
+    },
+    {
+      "productName": "Drip Edge",
+      "developedWidth": 5,
+      "pieceLength": 10,
+      "quantity": 30,
+      "materialId": 3
+    }
+  ]
+}

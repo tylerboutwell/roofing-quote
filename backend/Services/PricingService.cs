@@ -5,7 +5,7 @@ namespace backend.Services;
 
 public class PricingService(AppDbContext db)
 {
-    public async Task<decimal> CalculateTotalPrice(QuoteItem item)
+    public async Task<decimal> CalculateTotalFlashingPrice(QuoteItem item)
     {
         var material = await db.Materials.FindAsync(item.MaterialId);
 
