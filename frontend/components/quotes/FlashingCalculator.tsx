@@ -13,6 +13,7 @@ type Material = {
 export type QuoteItem = {
     id: string;
     productName: string;
+    description?: string;
     materialId: number;
     quantity: number;
     developedWidth: number;
@@ -40,6 +41,7 @@ export default function FlashingCalculator({
     const [error, setError] = useState("");
 
     const [form, setForm] = useState({
+        description: "",
         developedWidth: "",
         pieceLength: "",
         quantity: "1",
@@ -89,6 +91,7 @@ export default function FlashingCalculator({
         try {
             const payload = {
                 productName: "Flashing",
+                description: form.description || undefined,
                 developedWidth: Number(form.developedWidth),
                 pieceLength: Number(form.pieceLength),
                 quantity: Number(form.quantity),
@@ -112,6 +115,7 @@ export default function FlashingCalculator({
             const newItem: QuoteItem = {
                 id: crypto.randomUUID(),
                 productName: "Flashing",
+                description: form.description || undefined,
                 materialId: Number(form.materialId),
                 quantity: Number(form.quantity),
                 developedWidth: Number(form.developedWidth),
@@ -153,6 +157,20 @@ export default function FlashingCalculator({
 
             <form onSubmit={handleSubmit}>
                 <div className="grid gap-4 sm:grid-cols-2">
+                    <div className="sm:col-span-2">
+                        <label className="mb-1 block text-sm font-medium">
+                            Description (optional)
+                        </label>
+                        <input
+                            className={inputClass}
+                            type="text"
+                            name="description"
+                            placeholder="e.g. Sidewall"
+                            value={form.description}
+                            onChange={handleChange}
+                        />
+                    </div>
+
                     <div>
                         <label className="mb-1 block text-sm font-medium">
                             Developed Width (inches)

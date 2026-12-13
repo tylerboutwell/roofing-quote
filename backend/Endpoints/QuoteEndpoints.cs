@@ -20,6 +20,7 @@ public static class QuoteEndpoints
             var item = new QuoteItem
             {
                 ProductName = quoteDto.ProductName,
+                Description = quoteDto.Description,
                 DevelopedWidth = quoteDto.DevelopedWidth,
                 PieceLength = quoteDto.PieceLength,
                 Quantity = quoteDto.Quantity,
@@ -45,6 +46,7 @@ public static class QuoteEndpoints
                 var item = new QuoteItem
                 {
                     ProductName = itemDto.ProductName,
+                    Description = itemDto.Description,
                     DevelopedWidth = itemDto.DevelopedWidth,
                     PieceLength = itemDto.PieceLength,
                     Quantity = itemDto.Quantity,

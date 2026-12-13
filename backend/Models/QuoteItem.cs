@@ -6,9 +6,10 @@ public class QuoteItem
 {
 	public int Id { get; set; }
     public string ProductName { get; set; } = "";
+	public string? Description { get; set; } = "";
 
-	// Dimensions (inches) 
-	public decimal DevelopedWidth { get; set; }
+    // Dimensions (inches) 
+    public decimal DevelopedWidth { get; set; }
 	public decimal PieceLength { get; set; }
 	public int Quantity { get; set; }
 
