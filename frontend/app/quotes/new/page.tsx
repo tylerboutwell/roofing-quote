@@ -13,6 +13,10 @@ export default function NewQuotePage() {
     const [items, setItems] = useState<QuoteItem[]>([]);
     const [activeProduct, setActiveProduct] = useState<string | null>(null);
 
+    const [isSaving, setIsSaving] = useState(false);
+    const [saveError, setSaveError] = useState("");
+    const [savedQuoteId, setSavedQuoteId] = useState<number | null>(null);
+
     function removeItem(id: string) {
         setItems(previous => previous.filter(item => item.id !== id));
     }
@@ -20,6 +24,53 @@ export default function NewQuotePage() {
     function addItem(item: QuoteItem) {
         setItems(previous => [...previous, item]);
         setActiveProduct(null);
+    }
+
+    async function saveQuote() {
+        if (items.length === 0) return;
+
+        setIsSaving(true);
+        setSaveError("");
+
+        try {
+            const response = await fetch(
+                `${process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5077"}/quotes`,
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                    },
+                    body: JSON.stringify({
+                        customerName,
+                        customerContact,
+                        items: items.map(item => ({
+                            productName: item.productName,
+                            materialId: item.materialId,
+                            developedWidth: item.developedWidth,
+                            pieceLength: item.pieceLength,
+                            pricePerFoot: item.pricePerFoot,
+                            quantity: item.quantity,
+                            totalPrice: item.totalPrice,
+                        })),
+                    }),
+                }
+            );
+
+            if (!response.ok) {
+                throw new Error("Unable to save quote. Please try again.");
+            }
+
+            const savedQuote = await response.json();
+
+            setSavedQuoteId(savedQuote.id);
+
+        } catch (error) {
+            setSaveError(
+                error instanceof Error ? error.message : "Something went wrong."
+            );
+        } finally {
+            setIsSaving(false);
+        }
     }
 
     const quoteTotal = items.reduce(
@@ -139,15 +190,6 @@ export default function NewQuotePage() {
                                                 <h4 className="font-medium">
                                                     {item.productName}
                                                 </h4>
-
-                                                <p className="mt-1 text-sm text-zinc-500">
-                                                    {item.description}
-                                                </p>
-
-                                                <p className="mt-1 text-sm text-zinc-500">
-                                                    Quantity: {item.quantity} ·{" "}
-                                                    {item.totalLength} ft total
-                                                </p>
                                             </div>
 
                                             <div className="shrink-0 text-right">
@@ -254,6 +296,30 @@ export default function NewQuotePage() {
                             <p className="mt-3 text-xs text-zinc-400">
                                 Prices are estimates until the quote is finalized.
                             </p>
+                            {saveError && (
+                                <p className="mt-4 text-sm text-red-600">
+                                    {saveError}
+                                </p>
+                            )}
+
+                            {savedQuoteId !== null && (
+                                <p className="mt-4 text-sm text-green-700">
+                                    Quote #{savedQuoteId} saved successfully!
+                                </p>
+                            )}
+
+                            <button
+                                type="button"
+                                onClick={saveQuote}
+                                disabled={items.length === 0 || isSaving || savedQuoteId !== null}
+                                className="mt-6 w-full rounded-md bg-cyan-700 px-4 py-3 text-sm font-semibold text-white transition hover:bg-cyan-800 disabled:cursor-not-allowed disabled:opacity-50"
+                            >
+                                {isSaving
+                                    ? "Saving Quote..."
+                                    : savedQuoteId !== null
+                                        ? "Quote Saved"
+                                        : "Save Quote"}
+                            </button>
                         </div>
                     </aside>
                 </div>

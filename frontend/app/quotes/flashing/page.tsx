@@ -1,5 +1,8 @@
+
 'use client';
+
 import { useState, useEffect } from "react";
+import type { ChangeEvent } from "react";
 import { API_URL } from "@/lib/api";
 import Link from "next/link";
 
@@ -25,7 +28,9 @@ export default function FlashingQuote() {
 
     const [result, setResult] = useState<QuoteResult | null>(null);
     const [loading, setLoading] = useState(false);
-    const [error, setError] = useState("");
+    const [materialsLoading, setMaterialsLoading] = useState(true);
+    const [calculationError, setCalculationError] = useState("");
+    const [materialsError, setMaterialsError] = useState("");
     const [materials, setMaterials] = useState<Material[]>([]);
 
     const inputClass =
@@ -33,76 +38,145 @@ export default function FlashingQuote() {
 
     const labelClass = "text-sm font-medium text-zinc-700";
 
+    // Load materials
     useEffect(() => {
+        const controller = new AbortController();
+
         async function fetchMaterials() {
             try {
-                const response = await fetch(`${API_URL}/materials`);
+                const response = await fetch(`${API_URL}/materials`, {
+                    signal: controller.signal,
+                });
 
                 if (!response.ok) {
-                    throw new Error("Failed to fetch materials");
+                    throw new Error("Failed to fetch materials.");
                 }
 
                 const data: Material[] = await response.json();
                 setMaterials(data);
             } catch (err) {
-                setError(
-                    err instanceof Error ? err.message : "Failed to load materials"
+                if (controller.signal.aborted) return;
+
+                setMaterialsError(
+                    err instanceof Error
+                        ? err.message
+                        : "Failed to load materials."
                 );
+            } finally {
+                if (!controller.signal.aborted) {
+                    setMaterialsLoading(false);
+                }
             }
         }
 
         fetchMaterials();
+
+        return () => controller.abort();
     }, []);
 
-    function handleChange(e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) {
-        setForm({ ...form, [e.target.name]: e.target.value });
-        setResult(null);
+    // Handle input changes
+    function handleChange(
+        e: ChangeEvent<HTMLInputElement | HTMLSelectElement>
+    ) {
+        const { name, value } = e.target;
+
+        setForm(previous => ({
+            ...previous,
+            [name]: value,
+        }));
     }
 
-    async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
-        e.preventDefault();
+    // Automatically calculate price when inputs change
+    useEffect(() => {
+        const developedWidth = Number(form.developedWidth);
+        const pieceLength = Number(form.pieceLength);
+        const quantity = Number(form.quantity);
+        const materialId = Number(form.materialId);
 
-        setLoading(true);
-        setError("");
-        setResult(null);
-
-        if (!API_URL) {
-            setError("Backend URL is not configured.");
+        // Wait until all inputs are valid
+        if (
+            !form.developedWidth ||
+            !form.pieceLength ||
+            !form.quantity ||
+            !form.materialId ||
+            !Number.isFinite(developedWidth) ||
+            developedWidth <= 0 ||
+            !Number.isFinite(pieceLength) ||
+            pieceLength <= 0 ||
+            !Number.isInteger(quantity) ||
+            quantity < 1 ||
+            !Number.isInteger(materialId) ||
+            materialId < 1
+        ) {
+            setResult(null);
             setLoading(false);
+            setCalculationError("");
             return;
         }
 
-        const payload = {
-            productName: "Flashing",
-            developedWidth: Number(form.developedWidth),
-            pieceLength: Number(form.pieceLength),
-            quantity: Number(form.quantity),
-            materialId: Number(form.materialId),
-        };
-
-        try {
-            const response = await fetch(`${API_URL}/quotes/preview`, {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                },
-                body: JSON.stringify(payload),
-            });
-
-            if (!response.ok) {
-                throw new Error(`API error: ${response.status}`);
-            }
-
-            const data: QuoteResult = await response.json();
-            setResult(data);
-        } catch (err) {
-            setError(
-                err instanceof Error ? err.message : "Something went wrong."
-            );
-        } finally {
+        if (!API_URL) {
+            setResult(null);
             setLoading(false);
+            setCalculationError("Backend URL is not configured.");
+            return;
         }
-    }
+
+        const controller = new AbortController();
+
+        setResult(null);
+        setLoading(true);
+        setCalculationError("");
+
+        // Wait briefly before sending the request
+        const timeout = setTimeout(async () => {
+            try {
+                const response = await fetch(`${API_URL}/quotes/preview`, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                    },
+                    body: JSON.stringify({
+                        productName: "Flashing",
+                        developedWidth,
+                        pieceLength,
+                        quantity,
+                        materialId,
+                    }),
+                    signal: controller.signal,
+                });
+
+                if (!response.ok) {
+                    throw new Error("Unable to calculate flashing price.");
+                }
+
+                const data: QuoteResult = await response.json();
+                setResult(data);
+
+            } catch (err) {
+                if (controller.signal.aborted) return;
+
+                setCalculationError(
+                    err instanceof Error
+                        ? err.message
+                        : "Something went wrong."
+                );
+            } finally {
+                if (!controller.signal.aborted) {
+                    setLoading(false);
+                }
+            }
+        }, 350);
+
+        return () => {
+            clearTimeout(timeout);
+            controller.abort();
+        };
+    }, [
+        form.developedWidth,
+        form.pieceLength,
+        form.quantity,
+        form.materialId,
+    ]);
 
     return (
         <main className="min-h-screen bg-zinc-50 text-zinc-900">
@@ -114,6 +188,7 @@ export default function FlashingQuote() {
                     <p className="text-xs text-zinc-500">Shop Quoting</p>
                 </div>
             </header>
+
             <div className="mx-auto max-w-6xl px-6 py-4">
                 <Link
                     href="/"
@@ -121,38 +196,42 @@ export default function FlashingQuote() {
                 >
                     ← Back to Home
                 </Link>
+
                 <h2 className="text-2xl font-semibold">Flashing Calculator</h2>
                 <p className="mt-1 text-sm text-zinc-500">
                     Enter the product dimensions and material.
                 </p>
 
                 <div className="mt-8 grid gap-6 lg:grid-cols-[1.6fr_1fr]">
-                    <form
-                        onSubmit={handleSubmit}
-                        className="rounded-lg border border-zinc-200 bg-white p-6"
-                    >
+                    <div className="rounded-lg border border-zinc-200 bg-white p-6">
                         <h3 className="font-semibold">Product Details</h3>
 
                         <div className="mt-6 grid gap-5 sm:grid-cols-2">
                             <div>
-                                <label className={labelClass}>Developed Width (inches)</label>
+                                <label className={labelClass}>
+                                    Developed Width (inches)
+                                </label>
                                 <input
                                     className={inputClass}
                                     name="developedWidth"
                                     type="number"
-                                    required
+                                    min="0.01"
+                                    step="any"
                                     value={form.developedWidth}
                                     onChange={handleChange}
                                 />
                             </div>
 
                             <div>
-                                <label className={labelClass}>Piece Length (feet)</label>
+                                <label className={labelClass}>
+                                    Piece Length (feet)
+                                </label>
                                 <input
                                     className={inputClass}
                                     name="pieceLength"
                                     type="number"
-                                    required
+                                    min="0.01"
+                                    step="any"
                                     value={form.pieceLength}
                                     onChange={handleChange}
                                 />
@@ -166,7 +245,6 @@ export default function FlashingQuote() {
                                     type="number"
                                     min="1"
                                     step="1"
-                                    required
                                     value={form.quantity}
                                     onChange={handleChange}
                                 />
@@ -179,11 +257,19 @@ export default function FlashingQuote() {
                                     name="materialId"
                                     value={form.materialId}
                                     onChange={handleChange}
-                                    required
+                                    disabled={materialsLoading}
                                 >
-                                    <option value="">Select Material</option>
-                                    {materials.map((material) => (
-                                        <option key={material.id} value={material.id}>
+                                    <option value="">
+                                        {materialsLoading
+                                            ? "Loading materials..."
+                                            : "Select Material"}
+                                    </option>
+
+                                    {materials.map(material => (
+                                        <option
+                                            key={material.id}
+                                            value={material.id}
+                                        >
                                             {material.name} - {material.color} ({material.gauge} ga)
                                         </option>
                                     ))}
@@ -196,21 +282,21 @@ export default function FlashingQuote() {
                         <h3 className="font-semibold">Quote Preview</h3>
 
                         <p className="mt-1 text-sm text-zinc-500">
-                            Calculate the price based on your selected material and dimensions.
+                            Prices update automatically as you change the product details.
                         </p>
 
-                        {error && (
-                            <p className="mt-4 text-sm text-red-600">{error}</p>
+                        {materialsError && (
+                            <p className="mt-4 text-sm text-red-600">
+                                {materialsError}
+                            </p>
                         )}
 
-                        <button
-                            type="submit"
-                            disabled={loading || !materials.length}
-                            className="mt-6 w-full rounded-md bg-cyan-700 px-4 py-3 text-sm font-medium text-white transition hover:bg-cyan-800 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
-                        >
-                            {loading ? "Calculating..." : "Preview Quote"}
-                        </button>
-                    </form>
+                        {calculationError && (
+                            <p className="mt-4 text-sm text-red-600">
+                                {calculationError}
+                            </p>
+                        )}
+                    </div>
 
                     <aside className="h-fit rounded-lg border border-zinc-200 bg-white p-6">
                         <h3 className="font-semibold">Quote Summary</h3>
@@ -222,7 +308,9 @@ export default function FlashingQuote() {
                             <div className="mt-6">
                                 <p className="text-sm text-zinc-500">Total Length</p>
                                 <p className="font-medium">
-                                    {form.pieceLength && form.quantity
+                                    {form.pieceLength &&
+                                        Number(form.pieceLength) > 0 &&
+                                        Number(form.quantity) >= 1
                                         ? `${Number(form.pieceLength) * Number(form.quantity)} ft`
                                         : "—"}
                                 </p>
@@ -231,24 +319,28 @@ export default function FlashingQuote() {
                             <div className="mt-6">
                                 <p className="text-sm text-zinc-500">Price per Foot</p>
                                 <p className="font-medium">
-                                    {result
-                                        ? `$${result.pricePerFoot.toFixed(4)}`
-                                        : "—"}
+                                    {loading
+                                        ? "Calculating..."
+                                        : result
+                                            ? `$${result.pricePerFoot.toFixed(4)}`
+                                            : "—"}
                                 </p>
                             </div>
 
                             <div className="mt-6 border-t border-zinc-200 pt-5">
                                 <p className="text-sm text-zinc-500">Estimated Total</p>
                                 <p className="mt-1 text-3xl font-semibold">
-                                    {result
-                                        ? `$${result.totalPrice.toFixed(2)}`
-                                        : "$0.00"}
+                                    {loading
+                                        ? "Calculating..."
+                                        : result
+                                            ? `$${result.totalPrice.toFixed(2)}`
+                                            : "—"}
                                 </p>
                             </div>
 
-                            {!result && (
+                            {!result && !loading && !calculationError && (
                                 <p className="mt-3 text-xs text-zinc-400">
-                                    Preview your quote to see the calculated price.
+                                    Enter dimensions and select a material to see the calculated price.
                                 </p>
                             )}
                         </div>

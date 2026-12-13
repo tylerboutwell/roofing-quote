@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useEffect, useState } from "react";
@@ -14,9 +13,10 @@ type Material = {
 export type QuoteItem = {
     id: string;
     productName: string;
-    description: string;
+    materialId: number;
     quantity: number;
-    totalLength: number;
+    developedWidth: number;
+    pieceLength: number;
     pricePerFoot: number;
     totalPrice: number;
 };
@@ -109,18 +109,13 @@ export default function FlashingCalculator({
 
             const result: QuoteResult = await response.json();
 
-            const material = materials.find(
-                m => m.id === Number(form.materialId)
-            );
-
             const newItem: QuoteItem = {
                 id: crypto.randomUUID(),
                 productName: "Flashing",
-                description:
-                    `${form.developedWidth}" wide, ${form.pieceLength} ft long - ${material?.name ?? ""} ${material?.color ?? ""}`,
+                materialId: Number(form.materialId),
                 quantity: Number(form.quantity),
-                totalLength:
-                    Number(form.pieceLength) * Number(form.quantity),
+                developedWidth: Number(form.developedWidth),
+                pieceLength: Number(form.pieceLength),
                 pricePerFoot: result.pricePerFoot,
                 totalPrice: result.totalPrice,
             };
