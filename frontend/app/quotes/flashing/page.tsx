@@ -22,7 +22,7 @@ export default function FlashingQuote() {
     const [form, setForm] = useState({
         description: "",
         developedWidth: "",
-        pieceLength: "",
+        pieceLength: "10",
         quantity: "1",
         materialId: "",
     });
@@ -232,7 +232,6 @@ export default function FlashingQuote() {
                                     name="pieceLength"
                                     type="number"
                                     min="0.01"
-                                    step="any"
                                     value={form.pieceLength}
                                     onChange={handleChange}
                                 />
@@ -245,7 +244,6 @@ export default function FlashingQuote() {
                                     name="quantity"
                                     type="number"
                                     min="1"
-                                    step="1"
                                     value={form.quantity}
                                     onChange={handleChange}
                                 />
@@ -323,7 +321,7 @@ export default function FlashingQuote() {
                                     {loading
                                         ? "Calculating..."
                                         : result
-                                            ? `$${result.pricePerFoot.toFixed(4)}`
+                                            ? `$${result.pricePerFoot.toFixed(2)}`
                                             : "—"}
                                 </p>
                             </div>

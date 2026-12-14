@@ -43,7 +43,7 @@ export default function FlashingCalculator({
     const [form, setForm] = useState({
         description: "",
         developedWidth: "",
-        pieceLength: "",
+        pieceLength: "10",
         quantity: "1",
         materialId: "",
     });
