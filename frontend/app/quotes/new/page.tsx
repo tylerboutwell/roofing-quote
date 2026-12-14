@@ -188,7 +188,7 @@ export default function NewQuotePage() {
                                         >
                                             <div>
                                                 <h4 className="font-medium">
-                                                    {item.productName}
+                                                    {item.description} {item.productName} ( {item.developedWidth}" x {item.pieceLength}' )
                                                 </h4>
                                             </div>
 
