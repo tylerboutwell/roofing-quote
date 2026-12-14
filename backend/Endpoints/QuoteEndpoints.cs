@@ -1,8 +1,9 @@
-using backend.Models;
+using backend.Data;
 using backend.DTOs;
+using backend.Models;
 using backend.Services;
 using Microsoft.AspNetCore.Http.HttpResults;
-using backend.Data;
+using Microsoft.EntityFrameworkCore;
 
 namespace backend.Endpoints;
 
@@ -14,6 +15,7 @@ public static class QuoteEndpoints
 
         quotes.MapPost("/preview", PreviewQuote);
         quotes.MapPost("/", SaveQuote);
+        quotes.MapGet("/", GetQuotes);
 
         static async Task<Ok<QuoteItem>> PreviewQuote(QuotePreviewDto quoteDto, PricingService pricingService)
         {
@@ -59,6 +61,16 @@ public static class QuoteEndpoints
             dbContext.Quotes.Add(quote);
             await dbContext.SaveChangesAsync();
             return TypedResults.Created($"/quotes/{quote.Id}", quote);
+        }
+
+        static async Task<Ok<List<Quote>>> GetQuotes(AppDbContext dbContext)
+        {
+            var quotes = await dbContext.Quotes
+                .Include(q => q.Items)
+                .OrderByDescending(q => q.CreatedAt)
+                .ToListAsync();
+
+            return TypedResults.Ok(quotes);
         }
     }
 }
