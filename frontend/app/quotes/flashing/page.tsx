@@ -208,17 +208,6 @@ export default function FlashingQuote() {
                         <h3 className="font-semibold">Product Details</h3>
 
                         <div className="mt-6 grid gap-5 sm:grid-cols-2">
-                            <div className="sm:col-span-2">
-                                <label className={labelClass}>Description (optional) </label>
-                                <input
-                                    className={inputClass}
-                                    name="description"
-                                    type="text"
-                                    placeholder="e.g. Sidewall"
-                                    value={form.description}
-                                    onChange={handleChange}
-                                />
-                            </div>
                             <div>
                                 <label className={labelClass}>
                                     Total Width (inches)
@@ -316,13 +305,6 @@ export default function FlashingQuote() {
                         <div className="mt-6 border-t border-zinc-200 pt-5">
                             <p className="text-sm text-zinc-500">Product</p>
                             <p className="font-medium">Flashing</p>
-
-                            <div className="mt-6">
-                                <p className="text-sm text-zinc-500">Description</p>
-                            <p className="font-medium">
-                                {form.description ? form.description : "—"}
-                            </p>
-                            </div>
 
                             <div className="mt-6">
                                 <p className="text-sm text-zinc-500">Total Length</p>
