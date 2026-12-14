@@ -16,6 +16,7 @@ public static class QuoteEndpoints
         quotes.MapPost("/preview", PreviewQuote);
         quotes.MapPost("/", SaveQuote);
         quotes.MapGet("/", GetQuotes);
+        quotes.MapGet("/{id}", GetQuote);
 
         static async Task<Ok<QuoteItem>> PreviewQuote(QuotePreviewDto quoteDto, PricingService pricingService)
         {
@@ -71,6 +72,20 @@ public static class QuoteEndpoints
                 .ToListAsync();
 
             return TypedResults.Ok(quotes);
+        }
+
+        static async Task<Results<Ok<Quote>, NotFound>> GetQuote(int id, AppDbContext dbContext)
+        {
+            var quote = await dbContext.Quotes
+                .Include(q => q.Items)
+                .FirstOrDefaultAsync(q => q.Id == id);
+
+            if (quote == null)
+            {
+                return TypedResults.NotFound();
+            }
+
+            return TypedResults.Ok(quote);
         }
     }
 }
