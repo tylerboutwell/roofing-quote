@@ -20,7 +20,7 @@ export default function Home() {
                     What would you like to do today?
                 </p>
 
-                <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                <div className="mt-10 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
 
                     {/* Create Quote */}
                     <div className="rounded-lg border border-zinc-200 bg-white p-6">
@@ -130,6 +130,42 @@ export default function Home() {
                             className="mt-6 inline-flex w-full items-center justify-center rounded-md border border-zinc-300 bg-white px-4 py-3 text-sm font-medium text-zinc-700 transition hover:bg-zinc-50"
                         >
                             Manage Materials
+                        </Link>
+                    </div>
+
+                    {/* View Saved Quotes */}
+                    <div className="rounded-lg border border-zinc-200 bg-white p-6">
+                        <div className="mb-4 text-cyan-700">
+                            <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="32"
+                                height="32"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth="1.8"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                            >
+                                <path d="M8 2h8l4 4v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Z" />
+                                <path d="M16 2v5h5" />
+                                <path d="M8 12h8M8 16h8" />
+                            </svg>
+                        </div>
+
+                        <h3 className="text-lg font-semibold">
+                            View Saved Quotes
+                        </h3>
+                        <p className="mt-2 text-sm text-zinc-500">
+                            Browse previous customer quotes, review pricing,
+                            and access quote details.
+                        </p>
+
+                        <Link
+                            href="/quotes"
+                            className="mt-6 inline-flex w-full items-center justify-center rounded-md border border-zinc-300 bg-white px-4 py-3 text-sm font-medium text-zinc-700 transition hover:bg-zinc-50"
+                        >
+                            View Quotes
                         </Link>
                     </div>
 
