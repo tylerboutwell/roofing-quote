@@ -21,7 +21,8 @@ public class QuoteItem
 	public decimal TotalPrice { get; set; }
 
     // Quote relationship
-    public int? QuoteId { get; set; }
-	[JsonIgnore]
-    public Quote? Quote { get; set; }
+    public int QuoteId { get; set; }
+
+    [JsonIgnore]
+    public Quote Quote { get; set; } = null!;
 }

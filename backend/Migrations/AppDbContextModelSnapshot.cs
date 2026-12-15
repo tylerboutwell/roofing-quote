@@ -111,7 +111,7 @@ namespace backend.Migrations
                     b.Property<int>("Quantity")
                         .HasColumnType("int");
 
-                    b.Property<int?>("QuoteId")
+                    b.Property<int>("QuoteId")
                         .HasColumnType("int");
 
                     b.Property<decimal>("TotalPrice")
@@ -128,7 +128,9 @@ namespace backend.Migrations
                 {
                     b.HasOne("backend.Models.Quote", "Quote")
                         .WithMany("Items")
-                        .HasForeignKey("QuoteId");
+                        .HasForeignKey("QuoteId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.Navigation("Quote");
                 });

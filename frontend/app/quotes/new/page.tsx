@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import FlashingCalculator, {
     type QuoteItem,
 } from "@/components/quotes/FlashingCalculator";
@@ -15,7 +16,8 @@ export default function NewQuotePage() {
 
     const [isSaving, setIsSaving] = useState(false);
     const [saveError, setSaveError] = useState("");
-    const [savedQuoteId, setSavedQuoteId] = useState<number | null>(null);
+
+    const router = useRouter();
 
     function removeItem(id: string) {
         setItems(previous => previous.filter(item => item.id !== id));
@@ -62,7 +64,14 @@ export default function NewQuotePage() {
 
             const savedQuote = await response.json();
 
-            setSavedQuoteId(savedQuote.id);
+            // Clear the form
+            setCustomerName("");
+            setCustomerContact("");
+            setItems([]);
+            setActiveProduct(null);
+
+            // Navigate to the saved quote
+            router.push(`/quotes/${savedQuote.id}`);
 
         } catch (error) {
             setSaveError(
@@ -302,23 +311,13 @@ export default function NewQuotePage() {
                                 </p>
                             )}
 
-                            {savedQuoteId !== null && (
-                                <p className="mt-4 text-sm text-green-700">
-                                    Quote #{savedQuoteId} saved successfully!
-                                </p>
-                            )}
-
                             <button
                                 type="button"
                                 onClick={saveQuote}
-                                disabled={items.length === 0 || isSaving || savedQuoteId !== null}
+                                disabled={items.length === 0 || isSaving}
                                 className="mt-6 w-full rounded-md bg-cyan-700 px-4 py-3 text-sm font-semibold text-white transition hover:bg-cyan-800 disabled:cursor-not-allowed disabled:opacity-50"
                             >
-                                {isSaving
-                                    ? "Saving Quote..."
-                                    : savedQuoteId !== null
-                                        ? "Quote Saved"
-                                        : "Save Quote"}
+                                {isSaving ? "Saving Quote..." : "Save Quote"}
                             </button>
                         </div>
                     </aside>

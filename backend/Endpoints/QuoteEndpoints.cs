@@ -17,6 +17,7 @@ public static class QuoteEndpoints
         quotes.MapPost("/", SaveQuote);
         quotes.MapGet("/", GetQuotes);
         quotes.MapGet("/{id}", GetQuote);
+        quotes.MapDelete("/{id}", DeleteQuote);
 
         static async Task<Ok<QuoteItem>> PreviewQuote(QuotePreviewDto quoteDto, PricingService pricingService)
         {
@@ -86,6 +87,18 @@ public static class QuoteEndpoints
             }
 
             return TypedResults.Ok(quote);
+        }
+
+        static async Task<Results<NoContent, NotFound>> DeleteQuote(int id, AppDbContext dbContext)
+        {
+            var quote = await dbContext.Quotes.FindAsync(id);
+            if (quote == null)
+            {
+                return TypedResults.NotFound();
+            }
+            dbContext.Quotes.Remove(quote);
+            await dbContext.SaveChangesAsync();
+            return TypedResults.NoContent();
         }
     }
 }

@@ -59,6 +59,29 @@ export default function QuotesPage() {
         });
     }
 
+    const handleDelete = async (id: number) => {
+        if (!confirm("Are you sure you want to delete this quote?")) {
+            return;
+        }
+
+        try {
+            const response = await fetch(`${API_URL}/quotes/${id}`, {
+                method: "DELETE",
+            });
+
+            if (!response.ok) {
+                throw new Error("Failed to delete quote");
+            }
+
+            // Remove the deleted quote from the UI
+            setQuotes(prev => prev.filter(quote => quote.id !== id));
+
+        } catch (error) {
+            console.error(error);
+            alert("Unable to delete quote.");
+        }
+    };
+
     return (
         <main className="min-h-screen bg-zinc-50 text-zinc-900">
             <header className="border-b border-zinc-200 bg-white px-6 py-5">
@@ -163,12 +186,22 @@ export default function QuotesPage() {
                                                 {formatCurrency(quote.totalPrice)}
                                             </td>
                                             <td className="whitespace-nowrap px-5 py-4 text-right">
-                                                <Link
-                                                    href={`/quotes/${quote.id}`}
-                                                    className="font-medium text-cyan-700 hover:text-cyan-900"
-                                                >
-                                                    View Quote
-                                                </Link>
+                                                <div className="flex justify-end gap-4">
+                                                    <Link
+                                                        href={`/quotes/${quote.id}`}
+                                                        className="font-medium text-cyan-700 hover:text-cyan-900"
+                                                    >
+                                                        View Quote
+                                                    </Link>
+
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => handleDelete(quote.id)}
+                                                        className="font-medium text-red-600 hover:text-red-800"
+                                                    >
+                                                        Delete Quote
+                                                    </button>
+                                                </div>
                                             </td>
                                         </tr>
                                     ))}
