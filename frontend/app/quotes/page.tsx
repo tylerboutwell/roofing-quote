@@ -93,7 +93,13 @@ export default function QuotesPage() {
                 </div>
             </header>
 
-            <div className="mx-auto max-w-6xl px-6 py-12">
+            <div className="mx-auto max-w-6xl px-6 py-4">
+                <Link
+                    href="/"
+                    className="mb-6 inline-block text-sm text-zinc-500 hover:text-zinc-900"
+                >
+                    ← Home
+                </Link>
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                     <div>
                         <h1 className="text-3xl font-semibold tracking-tight">

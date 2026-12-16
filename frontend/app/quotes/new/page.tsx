@@ -110,7 +110,7 @@ export default function NewQuotePage() {
                     href="/"
                     className="mb-6 inline-block text-sm text-zinc-500 hover:text-zinc-900"
                 >
-                    ← Back to Home
+                    ← Home
                 </Link>
 
                 {/* Page Heading */}
