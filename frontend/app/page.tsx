@@ -23,7 +23,7 @@ export default function Home() {
                 <div className="mt-10 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
 
                     {/* Create Quote */}
-                    <div className="rounded-lg border border-zinc-200 bg-white p-6">
+                    <div className="flex h-full flex-col rounded-lg border border-zinc-200 bg-white p-4 transition hover:border-zinc-300 hover:shadow-sm">
                         <div className="mb-4 text-cyan-700">
                             <svg
                                 xmlns="http://www.w3.org/2000/svg"
@@ -46,21 +46,21 @@ export default function Home() {
                         <h3 className="text-lg font-semibold">
                             Create a Quote
                         </h3>
-                        <p className="mt-2 text-sm text-zinc-500">
+                        <p className="mt-2 mb-4 text-sm text-zinc-500">
                             Build a quote with multiple products and calculate
                             the total price for a customer.
                         </p>
 
                         <Link
                             href="/quotes/new"
-                            className="mt-6 inline-flex w-full items-center justify-center rounded-md bg-cyan-700 px-4 py-3 text-sm font-medium text-white transition hover:bg-cyan-800"
+                            className="mt-auto inline-flex w-full items-center justify-center rounded-md bg-cyan-700 px-4 py-3 text-sm font-medium text-white transition hover:bg-cyan-800"
                         >
                             Create Quote
                         </Link>
                     </div>
 
                     {/* Quick Calculator */}
-                    <div className="rounded-lg border border-zinc-200 bg-white p-6">
+                    <div className="flex h-full flex-col rounded-lg border border-zinc-200 bg-white p-4 transition hover:border-zinc-300 hover:shadow-sm">
                         <div className="mb-4 text-cyan-700">
                             <svg
                                 xmlns="http://www.w3.org/2000/svg"
@@ -84,21 +84,21 @@ export default function Home() {
                         <h3 className="text-lg font-semibold">
                             Quick Flashing Calculator
                         </h3>
-                        <p className="mt-2 text-sm text-zinc-500">
+                        <p className="mt-2 mb-4 text-sm text-zinc-500">
                             Quickly calculate the price of flashing without
                             creating a full customer quote.
                         </p>
 
                         <Link
                             href="/quotes/flashing"
-                            className="mt-6 inline-flex w-full items-center justify-center rounded-md border border-zinc-300 bg-white px-4 py-3 text-sm font-medium text-zinc-700 transition hover:bg-zinc-50"
+                            className="mt-auto inline-flex w-full items-center justify-center rounded-md border border-zinc-300 bg-white px-4 py-3 text-sm font-medium text-zinc-700 transition hover:bg-zinc-50"
                         >
                             Open Calculator
                         </Link>
                     </div>
 
                     {/* Manage Materials */}
-                    <div className="rounded-lg border border-zinc-200 bg-white p-6">
+                    <div className="flex h-full flex-col rounded-lg border border-zinc-200 bg-white p-4 transition hover:border-zinc-300 hover:shadow-sm">
                         <div className="mb-4 text-cyan-700">
                             <svg
                                 xmlns="http://www.w3.org/2000/svg"
@@ -120,21 +120,21 @@ export default function Home() {
                         <h3 className="text-lg font-semibold">
                             Manage Materials
                         </h3>
-                        <p className="mt-2 text-sm text-zinc-500">
+                        <p className="mt-2 mb-4 text-sm text-zinc-500">
                             Add materials and update sheet prices, gauges,
                             and colors.
                         </p>
 
                         <Link
                             href="/materials"
-                            className="mt-6 inline-flex w-full items-center justify-center rounded-md border border-zinc-300 bg-white px-4 py-3 text-sm font-medium text-zinc-700 transition hover:bg-zinc-50"
+                            className="mt-auto inline-flex w-full items-center justify-center rounded-md border border-zinc-300 bg-white px-4 py-3 text-sm font-medium text-zinc-700 transition hover:bg-zinc-50"
                         >
                             Manage Materials
                         </Link>
                     </div>
 
                     {/* View Saved Quotes */}
-                    <div className="rounded-lg border border-zinc-200 bg-white p-6">
+                    <div className="flex h-full flex-col rounded-lg border border-zinc-200 bg-white p-4 transition hover:border-zinc-300 hover:shadow-sm">
                         <div className="mb-4 text-cyan-700">
                             <svg
                                 xmlns="http://www.w3.org/2000/svg"
@@ -156,14 +156,14 @@ export default function Home() {
                         <h3 className="text-lg font-semibold">
                             View Saved Quotes
                         </h3>
-                        <p className="mt-2 text-sm text-zinc-500">
+                        <p className="mt-2 mb-4 text-sm text-zinc-500">
                             Browse previous customer quotes, review pricing,
                             and access quote details.
                         </p>
 
                         <Link
                             href="/quotes"
-                            className="mt-6 inline-flex w-full items-center justify-center rounded-md border border-zinc-300 bg-white px-4 py-3 text-sm font-medium text-zinc-700 transition hover:bg-zinc-50"
+                            className="mt-auto inline-flex w-full items-center justify-center rounded-md border border-zinc-300 bg-white px-4 py-3 text-sm font-medium text-zinc-700 transition hover:bg-zinc-50"
                         >
                             View Quotes
                         </Link>
