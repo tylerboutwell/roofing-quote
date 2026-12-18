@@ -19,7 +19,7 @@ public static class QuoteEndpoints
         quotes.MapGet("/{id}", GetQuote);
         quotes.MapDelete("/{id}", DeleteQuote);
 
-        static async Task<Ok<QuoteItem>> PreviewQuote(QuotePreviewDto quoteDto, PricingService pricingService)
+        static async Task<Ok<FlashingPriceDto>> PreviewQuote(QuotePreviewDto quoteDto, PricingService pricingService)
         {
             var item = new QuoteItem
             {
@@ -33,18 +33,21 @@ public static class QuoteEndpoints
                 TotalPrice = 0
             };
 
-            item.TotalPrice = await pricingService.CalculateTotalFlashingPrice(item);
+            
 
-            return TypedResults.Ok(item);
+            var price = await pricingService.CalculateTotalFlashingPrice(item);
+
+            return TypedResults.Ok(price);
         }
 
-        static async Task<Created<Quote>> SaveQuote(CreateQuoteDto quoteDto, AppDbContext dbContext, PricingService pricingService)
+        static async Task<Created<QuotePriceDto>> SaveQuote(CreateQuoteDto quoteDto, AppDbContext dbContext, PricingService pricingService)
         {
             var quote = new Quote
             {
                 CustomerName = quoteDto.CustomerName,
                 CustomerContact = quoteDto.CustomerContact
             };
+
             foreach (var itemDto in quoteDto.Items)
             {
                 var item = new QuoteItem
@@ -56,13 +59,24 @@ public static class QuoteEndpoints
                     Quantity = itemDto.Quantity,
                     MaterialId = itemDto.MaterialId
                 };
-                item.TotalPrice = await pricingService.CalculateTotalFlashingPrice(item);
+
+                var priceDto = await pricingService.CalculateTotalFlashingPrice(item);
+
+                item.TotalPrice = priceDto.TotalPrice;
+
                 quote.Items.Add(item);
             }
-            quote.TotalPrice = quote.Items.Sum(i => i.TotalPrice);
+            var quotePriceDto = pricingService.CalculateTotalQuotePrice(quote);
+
+            quote.TotalPrice = quotePriceDto.TotalPrice;
+
             dbContext.Quotes.Add(quote);
+
             await dbContext.SaveChangesAsync();
-            return TypedResults.Created($"/quotes/{quote.Id}", quote);
+
+            quotePriceDto.Id = quote.Id;
+
+            return TypedResults.Created($"/quotes/{quote.Id}", quotePriceDto);
         }
 
         static async Task<Ok<List<Quote>>> GetQuotes(AppDbContext dbContext)
@@ -75,7 +89,10 @@ public static class QuoteEndpoints
             return TypedResults.Ok(quotes);
         }
 
-        static async Task<Results<Ok<Quote>, NotFound>> GetQuote(int id, AppDbContext dbContext)
+        static async Task<Results<Ok<QuoteDetailDto>, NotFound>> GetQuote(
+    int id,
+    AppDbContext dbContext,
+    PricingService pricingService)
         {
             var quote = await dbContext.Quotes
                 .Include(q => q.Items)
@@ -86,7 +103,21 @@ public static class QuoteEndpoints
                 return TypedResults.NotFound();
             }
 
-            return TypedResults.Ok(quote);
+            var priceDto = pricingService.CalculateTotalQuotePrice(quote);
+
+            var quoteDto = new QuoteDetailDto
+            {
+                Id = quote.Id,
+                CustomerName = quote.CustomerName,
+                CustomerContact = quote.CustomerContact,
+                CreatedAt = quote.CreatedAt,
+                Subtotal = priceDto.Subtotal,
+                Tax = priceDto.Tax,
+                TotalPrice = priceDto.TotalPrice,
+                Items = quote.Items
+            };
+
+            return TypedResults.Ok(quoteDto);
         }
 
         static async Task<Results<NoContent, NotFound>> DeleteQuote(int id, AppDbContext dbContext)

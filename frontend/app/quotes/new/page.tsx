@@ -47,12 +47,11 @@ export default function NewQuotePage() {
                         customerContact,
                         items: items.map(item => ({
                             productName: item.productName,
+                            description: item.description,
                             materialId: item.materialId,
                             developedWidth: item.developedWidth,
                             pieceLength: item.pieceLength,
-                            pricePerFoot: item.pricePerFoot,
                             quantity: item.quantity,
-                            totalPrice: item.totalPrice,
                         })),
                     }),
                 }
@@ -75,17 +74,14 @@ export default function NewQuotePage() {
 
         } catch (error) {
             setSaveError(
-                error instanceof Error ? error.message : "Something went wrong."
+                error instanceof Error
+                    ? error.message
+                    : "Something went wrong."
             );
         } finally {
             setIsSaving(false);
         }
     }
-
-    const quoteTotal = items.reduce(
-        (total, item) => total + item.totalPrice,
-        0
-    );
 
     const inputClass =
         "mt-1.5 w-full rounded-md border border-zinc-300 bg-white px-3 py-2.5 text-sm text-zinc-900 outline-none focus:border-cyan-600 focus:ring-2 focus:ring-cyan-100";
@@ -94,6 +90,7 @@ export default function NewQuotePage() {
 
     return (
         <main className="min-h-screen bg-zinc-50 text-zinc-900">
+
             {/* Header */}
             <header className="border-b border-zinc-200 bg-white">
                 <div className="mx-auto max-w-6xl px-6 py-4">
@@ -105,6 +102,7 @@ export default function NewQuotePage() {
             </header>
 
             <div className="mx-auto max-w-6xl px-6 py-4">
+
                 {/* Back Link */}
                 <Link
                     href="/"
@@ -197,8 +195,14 @@ export default function NewQuotePage() {
                                         >
                                             <div>
                                                 <h4 className="font-medium">
-                                                    {item.description} {item.productName} ( {item.developedWidth}" x {item.pieceLength}' )
+                                                    {item.description} {item.productName} (
+                                                    {item.developedWidth}" x {item.pieceLength}'
+                                                    )
                                                 </h4>
+
+                                                <p className="mt-1 text-sm text-zinc-500">
+                                                    Quantity: {item.quantity}
+                                                </p>
                                             </div>
 
                                             <div className="shrink-0 text-right">
@@ -250,6 +254,8 @@ export default function NewQuotePage() {
                         <h3 className="font-semibold">Quote Summary</h3>
 
                         <div className="mt-6 border-t border-zinc-200 pt-5">
+
+                            {/* Customer */}
                             <p className="text-sm text-zinc-500">
                                 Customer
                             </p>
@@ -257,6 +263,7 @@ export default function NewQuotePage() {
                                 {customerName || "—"}
                             </p>
 
+                            {/* Contact */}
                             <div className="mt-5">
                                 <p className="text-sm text-zinc-500">
                                     Contact
@@ -266,6 +273,7 @@ export default function NewQuotePage() {
                                 </p>
                             </div>
 
+                            {/* Products */}
                             <div className="mt-5">
                                 <p className="text-sm text-zinc-500">
                                     Products
@@ -275,6 +283,7 @@ export default function NewQuotePage() {
                                 </p>
                             </div>
 
+                            {/* Item Estimates */}
                             {items.length > 0 && (
                                 <div className="mt-5 space-y-3 border-t border-zinc-200 pt-5">
                                     {items.map(item => (
@@ -293,24 +302,25 @@ export default function NewQuotePage() {
                                 </div>
                             )}
 
+                            {/* Pricing Information */}
                             <div className="mt-6 border-t border-zinc-200 pt-5">
-                                <p className="text-sm text-zinc-500">
-                                    Estimated Total
+                                <p className="font-semibold">
+                                    Quote Totals
                                 </p>
-                                <p className="mt-1 text-3xl font-semibold">
-                                    ${quoteTotal.toFixed(2)}
+
+                                <p className="mt-2 text-sm text-zinc-500">
+                                    Price will be calculated based on the items added to the quote.
                                 </p>
                             </div>
 
-                            <p className="mt-3 text-xs text-zinc-400">
-                                Prices are estimates until the quote is finalized.
-                            </p>
+                            {/* Save Error */}
                             {saveError && (
                                 <p className="mt-4 text-sm text-red-600">
                                     {saveError}
                                 </p>
                             )}
 
+                            {/* Save Button */}
                             <button
                                 type="button"
                                 onClick={saveQuote}

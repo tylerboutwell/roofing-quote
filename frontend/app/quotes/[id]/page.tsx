@@ -21,6 +21,8 @@ type Quote = {
     customerName: string;
     customerContact?: string;
     createdAt: string;
+    subtotal: number;
+    tax: number;
     totalPrice: number;
     items: QuoteItem[];
 };
@@ -220,11 +222,21 @@ function QuoteDetailsContent() {
                         </div>
                     </div>
 
-                    {/* Quote Total */}
+                    {/* Quote Totals */}
                     <div className="flex justify-end border-t border-zinc-200 pt-6">
-                        <div className="w-full sm:w-64">
-                            <div className="flex justify-between text-lg font-bold">
-                                <span>Quote Total</span>
+                        <div className="w-full space-y-3 sm:w-64">
+                            <div className="flex justify-between text-sm">
+                                <span className="text-zinc-500">Subtotal</span>
+                                <span>{formatCurrency(quote.subtotal)}</span>
+                            </div>
+
+                            <div className="flex justify-between text-sm">
+                                <span className="text-zinc-500">Tax (10%)</span>
+                                <span>{formatCurrency(quote.tax)}</span>
+                            </div>
+
+                            <div className="flex justify-between border-t border-zinc-200 pt-4 text-lg font-bold">
+                                <span>Total</span>
                                 <span>{formatCurrency(quote.totalPrice)}</span>
                             </div>
                         </div>

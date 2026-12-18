@@ -8,6 +8,8 @@ import Link from "next/link";
 
 type QuoteResult = {
     pricePerFoot: number;
+    subtotal: number;
+    tax: number;
     totalPrice: number;
 };
 
@@ -326,15 +328,39 @@ export default function FlashingQuote() {
                                 </p>
                             </div>
 
-                            <div className="mt-6 border-t border-zinc-200 pt-5">
-                                <p className="text-sm text-zinc-500">Estimated Total</p>
-                                <p className="mt-1 text-3xl font-semibold">
-                                    {loading
-                                        ? "Calculating..."
-                                        : result
-                                            ? `$${result.totalPrice.toFixed(2)}`
-                                            : "—"}
-                                </p>
+                            <div className="mt-6 border-t border-zinc-200 pt-5 space-y-4">
+                                <div className="flex justify-between">
+                                    <p className="text-sm text-zinc-500">Subtotal</p>
+                                    <p className="font-medium">
+                                        {loading
+                                            ? "Calculating..."
+                                            : result
+                                                ? `$${result.subtotal.toFixed(2)}`
+                                                : "—"}
+                                    </p>
+                                </div>
+
+                                <div className="flex justify-between">
+                                    <p className="text-sm text-zinc-500">Tax (10%)</p>
+                                    <p className="font-medium">
+                                        {loading
+                                            ? "Calculating..."
+                                            : result
+                                                ? `$${result.tax.toFixed(2)}`
+                                                : "—"}
+                                    </p>
+                                </div>
+
+                                <div className="flex justify-between border-t border-zinc-200 pt-4">
+                                    <p className="font-semibold">Total Price</p>
+                                    <p className="text-2xl font-semibold">
+                                        {loading
+                                            ? "Calculating..."
+                                            : result
+                                                ? `$${result.totalPrice.toFixed(2)}`
+                                                : "—"}
+                                    </p>
+                                </div>
                             </div>
 
                             {!result && !loading && !calculationError && (
