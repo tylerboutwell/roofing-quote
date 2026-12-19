@@ -13,6 +13,10 @@ DotNetEnv.Env.Load();
 
 var builder = WebApplication.CreateBuilder(args);
 
+var port = Environment.GetEnvironmentVariable("PORT") ?? "8080";
+var url = $"http://0.0.0.0:{port}";
+var target = Environment.GetEnvironmentVariable("TARGET") ?? "World";
+
 builder.Services.AddOpenApi();
 builder.Services.AddScoped<PricingService>();
 builder.Services.AddDbContext<AppDbContext>(options =>
