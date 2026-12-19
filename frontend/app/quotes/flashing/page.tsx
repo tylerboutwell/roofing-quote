@@ -3,7 +3,7 @@
 
 import { useState, useEffect } from "react";
 import type { ChangeEvent } from "react";
-import { API_URL } from "@/lib/api";
+import { API_URL, apiFetch } from "@/lib/api";
 import Link from "next/link";
 
 type QuoteResult = {
@@ -47,7 +47,7 @@ export default function FlashingQuote() {
 
         async function fetchMaterials() {
             try {
-                const response = await fetch(`${API_URL}/materials`, {
+                const response = await apiFetch(`${API_URL}/materials`, {
                     signal: controller.signal,
                 });
 
@@ -133,7 +133,7 @@ export default function FlashingQuote() {
         // Wait briefly before sending the request
         const timeout = setTimeout(async () => {
             try {
-                const response = await fetch(`${API_URL}/quotes/preview`, {
+                const response = await apiFetch(`${API_URL}/quotes/preview`, {
                     method: "POST",
                     headers: {
                         "Content-Type": "application/json",

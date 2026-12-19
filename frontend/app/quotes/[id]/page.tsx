@@ -2,8 +2,9 @@
 
 import { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
-import { API_URL } from "@/lib/api";
+import { API_URL, apiFetch } from "@/lib/api";
 import { useParams } from "next/navigation";
+
 
 type QuoteItem = {
     id: number;
@@ -48,7 +49,7 @@ function QuoteDetailsContent() {
     useEffect(() => {
         async function fetchQuote() {
             try {
-                const response = await fetch(`${API_URL}/quotes/${id}`);
+                const response = await apiFetch(`${API_URL}/quotes/${id}`);
 
                 if (!response.ok) {
                     throw new Error(

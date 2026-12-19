@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import FlashingCalculator, {
     type QuoteItem,
 } from "@/components/quotes/FlashingCalculator";
+import { API_URL, apiFetch } from "@/lib/api";
 
 export default function NewQuotePage() {
     const [customerName, setCustomerName] = useState("");
@@ -35,10 +36,8 @@ export default function NewQuotePage() {
         setSaveError("");
 
         try {
-            const response = await fetch(
-                `${process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5077"}/quotes`,
-                {
-                    method: "POST",
+            const response = await apiFetch(`${API_URL}/quotes`, {
+                method: "POST",
                     headers: {
                         "Content-Type": "application/json",
                     },

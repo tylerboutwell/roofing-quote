@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from "react";
-import { API_URL } from "@/lib/api";
+import { API_URL, apiFetch } from "@/lib/api";
 
 type Material = {
     id: number;
@@ -52,7 +52,7 @@ export default function FlashingCalculator({
     useEffect(() => {
         async function getMaterials() {
             try {
-                const response = await fetch(`${API_URL}/materials`);
+                const response = await apiFetch(`${API_URL}/materials`);
 
                 if (!response.ok) {
                     throw new Error("Unable to load materials.");
@@ -98,7 +98,7 @@ export default function FlashingCalculator({
                 materialId: Number(form.materialId),
             };
 
-            const response = await fetch(`${API_URL}/quotes/preview`, {
+            const response = await apiFetch(`${API_URL}/quotes/preview`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",

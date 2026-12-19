@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-import { API_URL } from "@/lib/api";
+import { API_URL, apiFetch } from "@/lib/api";
 
 type Material = {
     id: number;
@@ -48,9 +48,7 @@ async function fetchMaterials(): Promise<Material[]> {
         throw new Error("Backend URL is not configured.");
     }
 
-    const response = await fetch(`${API_URL}/materials`, {
-        credentials: "include",
-    });
+    const response = await apiFetch(`${API_URL}/materials`);
 
     if (!response.ok) {
         throw new Error(`Failed to load materials: ${response.status}`);
@@ -154,11 +152,10 @@ export default function ManageMaterials() {
                 ? `${API_URL}/materials/${editingId}`
                 : `${API_URL}/materials`;
 
-            const response = await fetch(url, {
+            const response = await apiFetch(url, {
                 method: editingId !== null ? "PUT" : "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify(payload),
-                credentials: "include",
             });
 
             if (!response.ok) {
@@ -197,9 +194,8 @@ export default function ManageMaterials() {
                 throw new Error("Backend URL is not configured.");
             }
 
-            const response = await fetch(`${API_URL}/materials/${id}`, {
-                method: "DELETE",
-                credentials: "include",
+            const response = await apiFetch(`${API_URL}/materials/${id}`, {
+                method: "DELETE"
             });
 
             if (!response.ok) {

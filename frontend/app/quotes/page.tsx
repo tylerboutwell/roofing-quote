@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { API_URL } from "@/lib/api";
+import { API_URL, apiFetch } from "@/lib/api";
 
 type Quote = {
     id: number;
@@ -20,7 +20,7 @@ export default function QuotesPage() {
     useEffect(() => {
         async function fetchQuotes() {
             try {
-                const response = await fetch(`${API_URL}/quotes`);
+                const response = await apiFetch(`${API_URL}/quotes`);
 
                 if (!response.ok) {
                     throw new Error("Failed to load quotes.");
@@ -65,7 +65,7 @@ export default function QuotesPage() {
         }
 
         try {
-            const response = await fetch(`${API_URL}/quotes/${id}`, {
+            const response = await apiFetch(`${API_URL}/quotes/${id}`, {
                 method: "DELETE",
             });
 
