@@ -48,7 +48,9 @@ async function fetchMaterials(): Promise<Material[]> {
         throw new Error("Backend URL is not configured.");
     }
 
-    const response = await fetch(`${API_URL}/materials`);
+    const response = await fetch(`${API_URL}/materials`, {
+        credentials: "include",
+    });
 
     if (!response.ok) {
         throw new Error(`Failed to load materials: ${response.status}`);
@@ -156,6 +158,7 @@ export default function ManageMaterials() {
                 method: editingId !== null ? "PUT" : "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify(payload),
+                credentials: "include",
             });
 
             if (!response.ok) {
@@ -196,6 +199,7 @@ export default function ManageMaterials() {
 
             const response = await fetch(`${API_URL}/materials/${id}`, {
                 method: "DELETE",
+                credentials: "include",
             });
 
             if (!response.ok) {
