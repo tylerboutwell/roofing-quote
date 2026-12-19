@@ -158,6 +158,6 @@ app.MapGet("/auth/me", (ClaimsPrincipal user) =>
 QuoteEndpoints.Map(app);
 MaterialEndpoints.Map(app);
 
-app.Run();
+app.Run(url);
 
 public record LoginRequest(string Password);
