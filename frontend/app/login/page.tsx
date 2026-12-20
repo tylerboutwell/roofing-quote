@@ -39,7 +39,21 @@ export default function LoginPage() {
                 return;
             }
 
+            const authCheck = await fetch(`${API_URL}/auth/me`, {
+                method: "GET",
+                credentials: "include",
+                cache: "no-store",
+            });
+
+            if (!authCheck.ok) {
+                setError(
+                    `Password accepted, but login session failed (${authCheck.status}).`
+                );
+                return;
+            }
+
             router.replace("/");
+            router.refresh();
         } catch {
             setError("Unable to connect to the server.");
         } finally {
