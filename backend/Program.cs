@@ -13,14 +13,12 @@ DotNetEnv.Env.Load();
 
 var builder = WebApplication.CreateBuilder(args);
 
-var port = Environment.GetEnvironmentVariable("PORT") ?? "8080";
-var url = $"http://0.0.0.0:{port}";
-var target = Environment.GetEnvironmentVariable("TARGET") ?? "World";
+var port = Environment.GetEnvironmentVariable("PORT");
 
 builder.Services.AddOpenApi();
 builder.Services.AddScoped<PricingService>();
 builder.Services.AddDbContext<AppDbContext>(options =>
-    options.UseSqlServer(
+    options.UseNpgsql(
         builder.Configuration.GetConnectionString("DefaultConnection")));
 
 // Authentication
@@ -75,13 +73,13 @@ builder.Services.AddCors(options =>
 
 var app = builder.Build();
 
-app.UseHttpsRedirection();
 
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
+    app.UseHttpsRedirection();
 }
 
 app.UseCors();
@@ -158,6 +156,13 @@ app.MapGet("/auth/me", (ClaimsPrincipal user) =>
 QuoteEndpoints.Map(app);
 MaterialEndpoints.Map(app);
 
-app.Run(url);
+if (!string.IsNullOrWhiteSpace(port))
+{
+    app.Run($"http://0.0.0.0:{port}");
+}
+else
+{
+    app.Run();
+}
 
 public record LoginRequest(string Password);
