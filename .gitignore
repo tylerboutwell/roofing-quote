@@ -59,3 +59,6 @@ nunit-*.xml
 .vs
 
 backend/.env
+.neon
+node_modules/
+.env.local

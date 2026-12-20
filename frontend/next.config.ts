@@ -14,7 +14,15 @@ const nextConfig: NextConfig = {
         as: "*.css",
       },
     },
-  },
+    },
+    async rewrites() {
+        return [
+            {
+                source: "/api/:path*",
+                destination: "https://westmobile-api-800853918742.us-central1.run.app/:path*",
+            },
+        ];
+    },
 };
 
 export default nextConfig;
