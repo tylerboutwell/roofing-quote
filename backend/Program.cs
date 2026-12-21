@@ -8,8 +8,6 @@ using System.Text;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.DataProtection;
-using Microsoft.AspNetCore.DataProtection.EntityFrameworkCore;
 
 DotNetEnv.Env.Load();
 
@@ -22,10 +20,6 @@ builder.Services.AddScoped<PricingService>();
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseNpgsql(
         builder.Configuration.GetConnectionString("DefaultConnection")));
-
-builder.Services.AddDataProtection()
-    .PersistKeysToDbContext<AppDbContext>()
-    .SetApplicationName("WestMobileQuoteApp");
 
 // Authentication
 builder.Services.AddAuthentication(
