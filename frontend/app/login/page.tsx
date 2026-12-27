@@ -1,11 +1,16 @@
 "use client";
 
-import { FormEvent, useState } from "react";
-import { useRouter } from "next/navigation";
+import { FormEvent, Suspense, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import { API_URL } from "@/lib/api";
 
-export default function LoginPage() {
+function LoginForm() {
+    const searchParams = useSearchParams();
     const router = useRouter();
+
+    // Only allow paths within this site
+    const raw = searchParams.get("returnUrl") ?? "/";
+    const returnUrl = /^\/(?![\/\\])/.test(raw) ? raw : "/";
 
     const [password, setPassword] = useState("");
     const [error, setError] = useState("");
@@ -52,8 +57,7 @@ export default function LoginPage() {
                 return;
             }
 
-            router.replace("/");
-            router.refresh();
+            window.location.replace(returnUrl);
         } catch {
             setError("Unable to connect to the server.");
         } finally {
@@ -109,5 +113,13 @@ export default function LoginPage() {
                 </p>
             </div>
         </main>
+    );
+}
+
+export default function LoginPage() {
+    return (
+        <Suspense fallback={<main className="min-h-screen bg-zinc-50" />}>
+            <LoginForm />
+        </Suspense>
     );
 }
