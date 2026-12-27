@@ -62,6 +62,8 @@ public static class QuoteEndpoints
 
                 var priceDto = await pricingService.CalculateTotalFlashingPrice(item);
 
+                item.Subtotal = priceDto.Subtotal;
+                item.Tax = priceDto.Tax;
                 item.TotalPrice = priceDto.TotalPrice;
 
                 quote.Items.Add(item);

@@ -17,7 +17,9 @@ public class QuoteItem
 	public int MaterialId { get; set; }
 
 	// Pricing
-	public decimal PricePerFoot { get; set; }
+    public decimal Subtotal { get; set; }
+    public decimal Tax { get; set; }
+    public decimal PricePerFoot { get; set; }
 	public decimal TotalPrice { get; set; }
 
     // Quote relationship

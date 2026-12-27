@@ -114,6 +114,12 @@ namespace backend.Migrations
                     b.Property<int>("QuoteId")
                         .HasColumnType("integer");
 
+                    b.Property<decimal>("Subtotal")
+                        .HasColumnType("numeric");
+
+                    b.Property<decimal>("Tax")
+                        .HasColumnType("numeric");
+
                     b.Property<decimal>("TotalPrice")
                         .HasColumnType("numeric");
 

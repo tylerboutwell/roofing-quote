@@ -37,15 +37,11 @@ public class PricingService(AppDbContext db)
     {
         ArgumentNullException.ThrowIfNull(quote);
 
-        var subtotal = quote.Items?.Sum(item => item.TotalPrice) ?? 0m;
+        var subtotal = quote.Items?.Sum(item => item.Subtotal) ?? 0m;
 
-        var tax = Math.Round(
-            subtotal * .10m,
-            2,
-            MidpointRounding.AwayFromZero
-        );
+        var tax = quote.Items?.Sum(item => item.Tax) ?? 0m;
 
-        var totalPrice = subtotal + tax;
+        var totalPrice = quote.Items?.Sum(item => item.TotalPrice) ?? 0m;
 
         return new QuotePriceDto
         {

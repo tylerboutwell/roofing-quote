@@ -1,12 +1,11 @@
 "use client";
 
 import { FormEvent, Suspense, useState } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { API_URL } from "@/lib/api";
 
 function LoginForm() {
     const searchParams = useSearchParams();
-    const router = useRouter();
 
     // Only allow paths within this site
     const raw = searchParams.get("returnUrl") ?? "/";
