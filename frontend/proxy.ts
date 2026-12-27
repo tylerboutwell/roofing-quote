@@ -1,10 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
-import { API_URL } from "./lib/api";
 
 export async function proxy(request: NextRequest) {
     const { pathname, search } = request.nextUrl;
+    const BACKEND_URL = process.env.BACKEND_URL;
 
-    const session = await fetch(`${API_URL}/auth/me`, {
+    const session = await fetch(`${BACKEND_URL}/auth/me`, {
         headers: { cookie: request.headers.get("cookie") ?? "" },
         cache: "no-store",
     });
