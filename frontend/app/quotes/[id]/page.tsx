@@ -1,10 +1,10 @@
 'use client';
 
 import { Suspense, useEffect, useState, useRef } from "react";
+import { toCanvas } from "html-to-image";
 import Link from "next/link";
 import { API_URL, apiFetch } from "@/lib/api";
 import { useParams } from "next/navigation";
-import { toBlob } from "html-to-image";
 
 
 type QuoteItem = {
@@ -82,22 +82,41 @@ function QuoteDetailsContent() {
             currency: "USD",
         });
 
-
     const quoteRef = useRef<HTMLDivElement>(null);
 
     async function shareQuote() {
         if (!quoteRef.current || !quote) return;
 
         try {
-            const blob = await toBlob(quoteRef.current, {
+            const source = await toCanvas(quoteRef.current, {
                 backgroundColor: "#ffffff",
                 pixelRatio: 2,
             });
+
+            // Put the quote on a 4:5 white canvas without cropping it
+            const padding = 48;
+            const ratio = 4 / 5;
+            let width = source.width + padding * 2;
+            let height = source.height + padding * 2;
+            if (width / height > ratio) height = Math.round(width / ratio);
+            else width = Math.round(height * ratio);
+
+            const canvas = document.createElement("canvas");
+            canvas.width = width;
+            canvas.height = height;
+
+            const ctx = canvas.getContext("2d");
+            if (!ctx) throw new Error("No canvas context.");
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(0, 0, width, height);
+            ctx.drawImage(source, (width - source.width) / 2, (height - source.height) / 2);
+
+            const blob = await new Promise<Blob | null>((resolve) =>
+                canvas.toBlob(resolve, "image/png")
+            );
             if (!blob) throw new Error("No image created.");
 
-            const file = new File([blob], `quote-${quote.id}.png`, {
-                type: "image/png",
-            });
+            const file = new File([blob], `quote-${quote.id}.png`, { type: "image/png" });
 
             if (navigator.canShare?.({ files: [file] })) {
                 try {
@@ -154,7 +173,10 @@ function QuoteDetailsContent() {
 
             <div className="mx-auto max-w-5xl px-6 py-4">
                 <div className="mb-6 flex flex-wrap items-center justify-between gap-3 print:hidden">
-                    <Link href="/quotes" className="text-sm text-cyan-700 hover:text-cyan-900">
+                    <Link
+                        href="/quotes"
+                        className="text-sm text-cyan-700 hover:text-cyan-900"
+                    >
                         ← Back to Quotes
                     </Link>
 
@@ -162,28 +184,21 @@ function QuoteDetailsContent() {
                         <button
                             type="button"
                             onClick={shareQuote}
-                            className="inline-flex h-10 items-center gap-2 rounded-lg border border-zinc-300 bg-white px-4 text-sm font-medium text-zinc-700 shadow-sm transition hover:bg-zinc-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-700"
+                            className="h-10 rounded-lg px-4 text-sm font-medium shadow-sm border border-zinc-300 bg-white text-zinc-700 hover:bg-zinc-50"
                         >
-                            <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                                <path d="M12 16V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" />
-                            </svg>
                             Share
                         </button>
-
                         <button
                             type="button"
                             onClick={() => window.print()}
-                            className="inline-flex h-10 items-center gap-2 rounded-lg bg-cyan-700 px-4 text-sm font-medium text-white shadow-sm transition hover:bg-cyan-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-700"
+                            className="h-10 rounded-lg px-4 text-sm font-medium shadow-sm bg-cyan-700 text-white hover:bg-cyan-800"
                         >
-                            <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                                <path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v7H6z" />
-                            </svg>
                             Print
                         </button>
                     </div>
                 </div>
 
-                <div className="rounded-lg border border-zinc-200 bg-white p-8 shadow-sm print:border-0 print:shadow-none" ref={quoteRef}>
+                <div ref={quoteRef} className="rounded-lg border border-zinc-200 bg-white p-8 shadow-sm print:border-0 print:shadow-none">
                     {/* Quote Header */}
                     <div className="flex flex-col justify-between gap-6 border-b border-zinc-200 pb-6 sm:flex-row">
                         <div>
